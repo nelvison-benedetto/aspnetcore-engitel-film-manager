@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EntityFrameworkConsoleApp/EntityFramework_FilmManager.Console.csproj" Id="6b122f0f-784f-4c74-85e1-abff3cac725d" />
+  <Project Path="ProgettoProva.Web/AdoNet_FilmManager.Web.csproj" Id="d89ab716-b185-4578-bba3-a0ed193756b8" />
+</Solution>

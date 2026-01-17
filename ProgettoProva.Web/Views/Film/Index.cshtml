@@ -1,0 +1,38 @@
+﻿@model List<ProgettoProva.Web.Models.Film.FilmViewModel>
+
+@Html.ActionLink("registra film", "RegisterFilm", "Film", new { area = "" }, new { @class = "btn btn-primary mb-3" })
+
+<table>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Titolo</th>
+            <th>Data di uscita</th>
+            <th>Genere</th>
+            <th>Direttore</th>
+            <th>Producer</th>
+            <th>Cast</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var film in Model)
+        {   // abbiamo creato 2 dummies in filmcontroller.cs
+            <tr>
+                <td>@Html.ActionLink("Modifica", "EditFilm", "Film", new { area = "", id = film.FilmId }, new { @class = "btn btn-secondary btn-sm" })</td>
+                <td>@film.Title</td>
+                <td>@film.ReleaseDate.ToString("dd/MM//yyyy HH:mm::ss.ff")</td>  <!--formattazione cool! no need tools esterni(come ho fatto w java). ff... è per la specificita fino a dove.. INFO-->
+                <td>@film.Genre</td>
+                <td>@film.Director</td>
+                <td>@film.Producer</td>
+                <td>
+                    <ul>
+                        @foreach (var actor in film.Cast)
+                        {
+                            <li>@actor</li>
+                        }
+                    </ul>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

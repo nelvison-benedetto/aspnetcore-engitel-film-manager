@@ -1,0 +1,47 @@
+﻿@model ProgettoProva.Web.Models.Film.FilmViewModel
+
+@if (!ViewData.ModelState.IsValid)
+{
+    @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
+}
+
+@{
+    List<SelectListItem> genreList = new List<SelectListItem>()
+{
+        new SelectListItem() {Value = "AZIONE", Text = "Azione"},
+        new SelectListItem() {Value = "AVVENTURA", Text = "Avventura"},
+        new SelectListItem() {Value = "ROMANTICO", Text = "Romantico"}
+    };
+}
+<form method="post">
+    @Html.Partial("FormFilm_Form")
+    <button type="submit" class="btn btn-primary">Modifica</button>
+    @*<button type="submit" class="btn btn-primary" name="FilmId" value="@Model.FilmId">Modifica</button>*@
+</form>
+
+@section scripts {
+    <script>
+        /* js version
+        document.getElementById('btnAddCast').addEventListener('click', function (e) {
+
+        });*/
+
+        // jQuery version (more compact)
+        $('#btnAddCast').on('click', function (e) {
+            console.debug('#btnAddCast::click');
+
+            //  padre    figlio
+            const numInputs = $('#castList input').length; //selettore composto
+
+            console.debug('numInputs: ' + numInputs);
+            const html = '<input class="form-control mb-2" id="Cast_' + numInputs + '_" name="Cast[' + numInputs + ']" type = "text"/> ';
+
+            $('#castList').append(html);
+        });
+
+        $('#btnRemoveCast').on('click', function (e) {
+            $('#castList input').last().remove();
+        });
+    </script>
+}
+

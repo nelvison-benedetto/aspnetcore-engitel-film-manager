@@ -1,0 +1,31 @@
+﻿@model ProgettoProva.Web.Models.Account.LoginViewModel
+
+@*@{
+        ViewBag.Title = "About";
+    }
+    <main aria-labelledby="title">
+        <h2 id="title">@ViewBag.Title.</h2>
+        <h3>@ViewBag.Message</h3>
+
+        <p>Use this area to provide additional information.</p>
+    </main>*@
+<p>@Model.ErrorMex</p>
+<form method="get">
+    <div>
+        @Html.LabelFor(model => model.Username, "Username:")
+        @Html.TextBoxFor(model => model.Username, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+        <input type="text" asp-for="Username" name="Username" id="Username" />
+    </div>
+    <div>
+        @Html.LabelFor(model => model.Password, "Password:")
+        @Html.TextBoxFor(model => model.Password, new { @class = "form-control", type = "password" })  <!--w type ora la psw è nascosta!!-->
+        @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+        <input type="text" asp-for="Username" name="Password" id="Password" />
+    </div>
+    <button type="submit" name="action" value="login" class="btn ">Login</button>
+    <button type="submit" name="action" value="reset" class="btn ">Reset</button>
+
+</form>
+
+

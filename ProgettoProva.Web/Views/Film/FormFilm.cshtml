@@ -1,0 +1,104 @@
+﻿@Model ProgettoProva.Web.Models.Film.FilmViewModel  
+  <!--n questo modo(w chiocciola model) NON PUOI passare piu di 1 model alla view!!-->
+ <!--w ViewData[]  puoi passare piu key-value, -->
+@{
+    List<SelectListItem> genreList = (List<SelectListItem>)ViewData["GenreLisItems"];
+    {
+        new SelectListItem(){ Value = "AZIONE", Text="Azione",  },  //here in aggiunta puoi scegiere anche Selected/ect
+        new SelectListItem(){ Value = "AZIONE", Text="Azione",  },
+        new SelectListItem(){ Value = "AZIONE", Text="Azione",  }
+    
+
+    };<!--qua MAI FARE UNA QUERY!! per il db!! male male -->
+}
+<!--selectlistitem è compatibile w dropdown list form x -->
+
+<h1>@Request.HttpMethod</h1>
+
+if(! ViewContext.ModelState){
+<div>@Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })</div>  <!--DA FARE !!!!-->
+}
+
+<form method="post" class="">
+    <input type="hidden" value="@Model.FilmId"/>
+    @Html HiddenFor(model => model.FilmId) 
+
+    <!--dove lo metto la classe form-control  ?-->
+    <div class="mb-2">
+        @Html.LabelFor(model => model.Title, "Title")
+        @Html.TextBoxFor(model => model.Title, new { @class = "form-select valid", placeholder = "inserisci il titolo del film" })
+        @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" }) <!--QUESTO SEMPRE DA METTERE! XK IN DEBUG POI NON SAI PROPRIO DOVE E' SUCESSO ERROR + in aggiunta anche un error gloabale GlobalSummary-->
+    </div>
+
+    <div class="mb-2">
+        @Html.LabelFor(model => model.ReleaseDate, "ReleaseDate")
+        @Html.TextBoxFor(model => model.ReleaseDate, new { @class = "form-select valid", placeholder = "inserisci il titolo del film" })
+        @Html.ValidationMessageFor(model => model.ReleaseDate, "", new { @class = "text-danger" }) <!--QUESTO SEMPRE DA METTERE! XK IN DEBUG POI NON SAI PROPRIO DOVE E' SUCESSO ERROR + in aggiunta anche un error gloabale GlobalSummuary-->
+    </div>
+
+    <div class="mb-2">
+        @Html.LabelFor(model => model.Director, "Director")
+        @Html.TextBoxFor(model => model.Director, new { @class = "form-select valid", placeholder = "inserisci il titolo del film" })
+        @Html.ValidationMessageFor(model => model.Director, "", new { @class = "text-danger" }) <!--QUESTO SEMPRE DA METTERE! XK IN DEBUG POI NON SAI PROPRIO DOVE E' SUCESSO ERROR + in aggiunta anche un error gloabale GlobalSummuary !!!-->
+    </div>
+
+    <div class="mb-2">
+        @Html.LabelFor(model => model.Producer, "Producer")
+        @Html.TextBoxFor(model => model.Producer, new { @class = "form-select valid", placeholder = "inserisci il titolo del film" })
+        @Html.ValidationMessageFor(model => model.Producer, "", new { @class = "text-danger" }) <!--QUESTO SEMPRE DA METTERE! XK IN DEBUG POI NON SAI PROPRIO DOVE E' SUCESSO ERROR + in aggiunta anche un error gloabale GlobalSummuary-->
+    </div>
+
+
+    <div class="mb-2">
+        @Html.LabelFor(model => model.GenreId, "Genre")
+        @Html.DropDownListFor(model => model.GenreId, genreList, "--Seleziona", new { @class = "form-select valid", placeholder = "inserisci il titolo del film" })
+        @Html.ValidationMessageFor(model => model.GenreId, "", new { @class = "text-danger" }) <!--QUESTO SEMPRE DA METTERE! XK IN DEBUG POI NON SAI PROPRIO DOVE E' SUCESSO ERROR + in aggiunta anche un error gloabale GlobalSummuary-->
+    </div>
+
+    <div class="mb-2">
+        @Html.LabelFor(model => model.Cast, "Cast")
+        <!--Html.TextBoxFor(model => model.Cast, new { class = "form-select valid", placeholder = "inserisci il titolo del film" })-->
+        <div id="CastList">
+            @for (int i = 0; i < Model.Cast.Count; i++)
+            {
+                @Html.TextBoxFor(model => model.Cast[i], new { @class = "form-control mb-2" })
+            }
+        </div><!--scosigliato foreach xk seno  dovresti tenere un contatore!!-->
+        <button type="button" id="btnAddCast" class="btn btn-sm btn-outline-secondary">Nuovo Attore</button>
+        <button type="button" id="btnRemoveCast" class="btn btn-sm btn-outline-secondary">Remove Attore</button>
+        @Html.ValidationMessageFor(model => model.Cast, "", new { @class = "text-danger" }) <!--QUESTO SEMPRE DA METTERE! XK IN DEBUG POI NON SAI PROPRIO DOVE E' SUCESSO ERROR + in aggiunta anche un error gloabale GlobalSummuary-->
+        <!--per altri input x attore, .net convertt in name=Cast{0} , se ne vuoi aggiugere altri setti il name (è html) a Cast{1}-->
+    </div>
+
+    <button type="submit" class="btn btn-primary">submit</button>
+</form>
+
+@Html Partial("FormFilm_Form"); 
+
+@section scripts{
+    <script>
+        console.Log("Test");
+        //document.getElementById("btnAddCast").addEventListener('click', function (e) {
+
+        //});  //manipolazione dom a mano
+
+        $('#btnAddCast').on('clcik', function (e) {
+            consol.debug('#btnAddCast::click');
+            const numInputs = $('#CastList input').length;  //a sx selettore padre, a dx selettore figlio. '#CastList > input' INFO, .length è quindi la next position
+            console.debug(numInputs);
+
+            //const x = new HTMLInputElement(); x.type = 'text', x..name=''.... questa sarebbe la version below ma in js
+
+            const html = '<input class="form-control mb-2" id="Cast_"' + numInputs + '_" name="Cast[' + numInputs + ']" type="text" />';  //paste here il html che prendi dal browser per il
+
+            $('#btnAddCast').append(html);
+
+        });  //questo è jquery. $ è come dire jQuery....
+
+        $('#btnRemoveCast').on('click', function (e) {
+            $('#CastList input').last().remove();
+        }
+
+    </script>
+}
+<!--here qua ci connettiamo a _Layout.cshtml in fondo il RenderSection("scripts", required: false)-->

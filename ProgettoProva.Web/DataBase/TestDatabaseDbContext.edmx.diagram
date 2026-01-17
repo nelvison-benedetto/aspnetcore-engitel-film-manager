@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1a2aaace3dc54ae79d34462f8646d227" Name="Diagram1" >
+        <EntityTypeShape EntityType="Models.DataBase.Actor" Width="1.5" PointX="5.25" PointY="1.375" />
+        <EntityTypeShape EntityType="Models.DataBase.Film" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="Models.DataBase.Genre" Width="1.5" PointX="0.75" PointY="1.5" />
+        <AssociationConnector Association="Models.DataBase.FK__Actor__FilmId__29221CFB" />
+        <AssociationConnector Association="Models.DataBase.FK__Film__GenreId__160F4887" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
